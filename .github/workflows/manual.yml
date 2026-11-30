@@ -1,0 +1,8 @@
+name: sai
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: this is display
+        run: echo "welcome sai"

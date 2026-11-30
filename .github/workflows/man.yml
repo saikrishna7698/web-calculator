@@ -1,0 +1,13 @@
+name: test-dev
+on: push
+env:
+  app_env : "dev"
+jobs:
+  test1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: connecting to env
+        run: echo "app connecting to $app_env"
+    
+    
+  

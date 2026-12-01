@@ -40,6 +40,22 @@ jobs:
           -Dsonar.projectKey=pr-1 \
             -Dsonar.host.url=$sonar_host_url \
             -Dsonar.token=$sonar_token
+             # Step 9: Maven Package
+             
+       - name: Maven Build
+         run: mvn package
+
+      # Step 10: List Build Artifacts
+       - name: List Build Artifacts
+         run: ls -lh target/
+
+      # Step 11: Upload Build Artifact
+       - name: Upload Build Artifact
+         uses: actions/upload-artifact@v4
+         with:
+          name: maven-build-artifact
+          path: target/*.war
+          retention-days: 7     
 
        
         

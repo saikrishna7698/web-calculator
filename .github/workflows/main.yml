@@ -1,0 +1,26 @@
+name: gitcheckout
+on:
+ push:
+   branches:
+     - main
+jobs:
+    chechout:
+     runs-on: ubuntu-latest
+     steps:
+       - name: gitcheckout
+         uses: actions/checkout@v4
+         with:
+           fetch-depth: 0
+
+       - name: setup-jdk-17
+         uses: actions/checkout@v4
+         with:
+           java-version: '17'
+           distribution: 'temurin' 
+           cache: maven
+           
+       - name: maven version
+         run: mvn -version
+         
+       - name: clean package
+         run: mvn clean 

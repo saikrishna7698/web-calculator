@@ -24,3 +24,22 @@ jobs:
          
        - name: clean package
          run: mvn clean 
+         
+       - name: Maven Compile
+         run: mvn compile
+         
+       - name: Maven test
+         run: mvn test
+         
+       - name: sonar-anylsis
+         env:
+            sonar_token: ${{secrets.sonar_token}} 
+            sonar_host_url: ${{secrets.sonar_host_url}}
+         run: |
+          mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+          -Dsonar.projectKey=pr-1 \
+            -Dsonar.host.url=$sonar_host_url \
+            -Dsonar.token=$sonar_token
+
+       
+        

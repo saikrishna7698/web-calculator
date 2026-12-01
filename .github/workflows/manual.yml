@@ -1,8 +1,0 @@
-name: sai
-on: push
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - name: this is display
-        run: echo "welcome sai"

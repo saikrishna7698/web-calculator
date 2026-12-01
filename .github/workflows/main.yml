@@ -35,16 +35,19 @@ jobs:
          env:
             sonar_token: ${{secrets.sonar_token}} 
             sonar_host_url: ${{secrets.sonar_host_url}}
-            nexus_username: ${{secrets.nexus_username}} 
-            nexus_password: ${{secrets.nexus_password}}
          run: |
-          mvn -s settings.xml clean verify \
           mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
           -Dsonar.projectKey=pr-1 \
             -Dsonar.host.url=$sonar_host_url \
             -Dsonar.token=$sonar_token
              # Step 9: Maven Package
              
+       - name: nexus
+         env:
+            nexus_username: ${{secrets.nexus_username}} 
+            nexus_password: ${{secrets.nexus_password}}
+           run:  mvn -s settings.xml clean verify \
+       
        - name: Maven Build
          run: mvn package
 

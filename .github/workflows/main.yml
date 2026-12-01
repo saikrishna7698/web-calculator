@@ -41,11 +41,12 @@ jobs:
             -Dsonar.host.url=$sonar_host_url \
             -Dsonar.token=$sonar_token
              
-       - name: nexus
+       - name: Nexus Deployment
          env:
-            nexus_username: ${{secrets.nexus_username}} 
-            nexus_password: ${{secrets.nexus_password}}
-         run:  mvn -s settings.xml clean verify \
+          NEXUS_USERNAME: ${{ secrets.NEXUS_USERNAME }}
+          NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
+         run: mvn -s settings.xml clean deploy
+
        
        - name: Maven Build
          run: mvn package

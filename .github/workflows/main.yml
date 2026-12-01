@@ -35,19 +35,16 @@ jobs:
          env:
             sonar_token: ${{secrets.sonar_token}} 
             sonar_host_url: ${{secrets.sonar_host_url}}
+            NEXUS_USERNAME: ${{ secrets.NEXUS_USERNAME }}
+            NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
          run: |
-          mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+          mvn -s settings.xml clean verify \
+          org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+            deploy \
           -Dsonar.projectKey=pr-1 \
             -Dsonar.host.url=$sonar_host_url \
             -Dsonar.token=$sonar_token
-             
-       - name: Nexus Deployment
-         env:
-          NEXUS_USERNAME: ${{ secrets.NEXUS_USERNAME }}
-          NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
-         run: mvn -s settings.xml clean deploy
 
-       
        - name: Maven Build
          run: mvn package
 

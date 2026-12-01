@@ -35,7 +35,10 @@ jobs:
          env:
             sonar_token: ${{secrets.sonar_token}} 
             sonar_host_url: ${{secrets.sonar_host_url}}
+            nexus_username: ${{secrets.sonar_token}} 
+            nexus_password: ${{secrets.sonar_host_url}}
          run: |
+          mvn -s settings.xml clean verify \
           mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
           -Dsonar.projectKey=pr-1 \
             -Dsonar.host.url=$sonar_host_url \

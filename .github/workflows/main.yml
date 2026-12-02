@@ -87,11 +87,11 @@ jobs:
        - name: Docker Build
          run: docker build -t web-calculator:${{ github.run_number }} .
 
+      # Step 14: Docker Push
+       - name: Docker Push
+         run: |
+          docker push ${{ secrets.DOCKER_USERNAME }}/web-calculator:${{ github.run_number }}
+
       # Step 15: List Docker Images
        - name: List Docker Images
          run: docker images
-
-       
-
-       
-        

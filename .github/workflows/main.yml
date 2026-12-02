@@ -1,17 +1,23 @@
-name: gitcheckout
+name: test
 on:
  push:
    branches:
      - main
+ pull_request: 
+  branches:
+   - main
 jobs:
-    chechout:
+    job-1:
      runs-on: ubuntu-latest
+     
      steps:
+      # Step 1: Clone repository
        - name: gitcheckout
          uses: actions/checkout@v4
          with:
            fetch-depth: 0
-
+           
+      # Step 2: Set up Java
        - name: setup-jdk-17
          uses: actions/checkout@v4
          with:
@@ -19,18 +25,27 @@ jobs:
            distribution: 'temurin' 
            cache: maven
            
+       # Step 3: Check Java version
+       - name: java version
+         run: java -version  
+         
+        # Step 4: Check Maven version 
        - name: maven version
          run: mvn -version
-         
+
+        # Step 5: Maven Clean
        - name: clean package
          run: mvn clean 
          
+        # Step 6: Maven Compile
        - name: Maven Compile
          run: mvn compile
          
+        # Step 7: Maven Test
        - name: Maven test
          run: mvn test
          
+        # Step 8: SonarQube Analysis & nexus 
        - name: sonar-anylsis
          env:
             sonar_token: ${{secrets.sonar_token}} 
@@ -44,15 +59,16 @@ jobs:
           -Dsonar.projectKey=pr-1 \
             -Dsonar.host.url=$sonar_host_url \
             -Dsonar.token=$sonar_token
-
+            
+        # Step 9: Maven Package
        - name: Maven Build
          run: mvn package
 
-      # Step 10: List Build Artifacts
+        # Step 10: List Build Artifacts
        - name: List Build Artifacts
          run: ls -lh target/
 
-      # Step 11: Upload Build Artifact
+        # Step 11: Upload Build Artifact
        - name: Upload Build Artifact
          uses: actions/upload-artifact@v4
          with:

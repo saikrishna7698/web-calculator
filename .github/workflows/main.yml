@@ -34,7 +34,7 @@ jobs:
          run: mvn -version
          
     # Step 5: Maven Clean
-       - name: clean package
+       - name: maven clean 
          run: mvn clean 
 
     # Step 6: Maven Compile

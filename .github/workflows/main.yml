@@ -48,8 +48,8 @@ jobs:
         # Step 8: SonarQube Analysis & nexus 
        - name: sonar-anylsis
          env:
-            sonar_token: ${{secrets.sonar_token}} 
-            sonar_host_url: ${{secrets.sonar_host_url}}
+            SONAR_TOKEN: ${{secrets.SONAR_TOKEN}} 
+            SONAR_HOST_URL: ${{secrets.SONAR_HOST_URL}}
             NEXUS_USERNAME: ${{ secrets.NEXUS_USERNAME }}
             NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
          run: |
